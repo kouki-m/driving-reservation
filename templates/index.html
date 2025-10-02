@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>教習所の予約</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    main {
+        margin: 0 auto;
+        width: 95%;
+    }
+
+    h1 {
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    form {
+        font-size: 16px;
+    }
+
+    select {
+        font-size: 16px;
+    }
+
+    input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+    }
+
+    .period {
+        line-height: 40px;
+    }
+
+    .submit {
+        margin: 0 auto;
+        font-size: 20px;
+
+        position: absolute;
+        bottom: 50px;
+        right: 10px;
+    }
+
+    .footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        text-align: center;
+
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        a {
+            width: 50%;
+            height: 40px;
+            text-decoration: none;
+            color: black;
+            border: 1px solid black;
+            line-height: 40px;
+            font-size: 20px;
+        }
+
+        .selected {
+            background-color: #ddd;
+        }
+
+        .not-selected {
+            color: #aaa;
+        }
+    }
+</style>
+
+<body>
+    <main>
+        <h1>教習所の予約</h1>
+        <form action="{% url 'add_item' %}" method="POST">
+            {% csrf_token %}
+            <select name="month" id="month">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+            </select>
+            <label>月</label>
+            <select name="day" id="day">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+                <option value="23">23</option>
+                <option value="24">24</option>
+                <option value="25">25</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option>
+                <option value="31">31</option>
+            </select>
+            <label>日</label><br>
+            <label class="period">
+                <input type="checkbox" name="option[]" value="1">
+                1限：08:40~9:30
+            </label><br>
+
+            <label class="period">
+                <input type="checkbox" name="option[]" value="2">
+                2限：09:40~10:30
+            </label><br>
+
+            <label class="period">
+                <input type="checkbox" name="option[]" value="3">
+                3限：10:40~11:30
+            </label><br>
+
+            <label class="period">
+                <input type="checkbox" name="option[]" value="4">
+                4限：11:40~12:30
+            </label><br>
+
+            <label class="period">
+                <input type="checkbox" name="option[]" value="5">
+                5限：13:35~14:25
+            </label><br>
+
+            <label class="period">
+                <input type="checkbox" name="option[]" value="6">
+                6限：14:35~15:25
+            </label><br>
+
+            <label class="period">
+                <input type="checkbox" name="option[]" value="7">
+                7限：15:35~16:25
+            </label><br>
+
+            <label class="period">
+                <input type="checkbox" name="option[]" value="8">
+                8限：16:35~17:25
+            </label><br>
+
+            <label class="period">
+                <input type="checkbox" name="option[]" value="9">
+                9限：17:35~18:25
+            </label><br>
+
+            <label class="period">
+                <input type="checkbox" name="option[]" value="10">
+                10限：18:35~19:25
+            </label><br>
+
+            <input class="submit" type="submit" value="追加">
+        </form>
+    </main>
+    <div class="footer">
+        <a href="{% url 'index' %}" class="selected">追加</a>
+        <a href="{% url 'delete_page' %}" class="not-selected">確認・削除</a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>教習所の予約</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    main {
+        margin: 0 auto;
+        width: 95%;
+    }
+
+    h1 {
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    form {
+        font-size: 16px;
+    }
+
+    select {
+        font-size: 16px;
+    }
+
+    input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+    }
+
+    .period {
+        line-height: 40px;
+    }
+
+    .submit {
+        margin: 0 auto;
+        font-size: 20px;
+
+        position: absolute;
+        bottom: 50px;
+        right: 10px;
+    }
+
+    .footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        text-align: center;
+
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        a {
+            width: 50%;
+            height: 40px;
+            text-decoration: none;
+            color: black;
+            border: 1px solid black;
+            line-height: 40px;
+            font-size: 20px;
+        }
+
+        .selected {
+            background-color: #ddd;
+        }
+
+        .not-selected {
+            color: #aaa;
+        }
+    }
+</style>
+
+<body>
+    <main>
+        <h1>教習所の予約</h1>
+        <form action="{% url 'delete_item' %}" method="POST">
+            {% csrf_token %}
+            {% for item in items %}
+            <label class="period">
+                <input type="checkbox" name="option[]" value="{{ item.0 }}">
+                {{ item.1 }}月{{ item.2 }}日 {{ item.3 }}限
+            </label><br>
+            {% endfor %}
+            <input class="submit" type="submit" value="削除">
+        </form>
+    </main>
+    <div class="footer">
+        <a href="{% url 'index' %}" class="not-selected">追加</a>
+        <a href="{% url 'delete_page' %}" class="selected">確認・削除</a>
+    </div>
+</body>
+
+</html>
